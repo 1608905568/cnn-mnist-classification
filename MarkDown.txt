@@ -1,0 +1,33 @@
+# CNN 手写数字识别系统
+
+基于 TensorFlow 和 Keras 的 CNN 模型，实现 MNIST 手写数字识别。项目包含数据预处理、模型训练、评估、混淆矩阵与误判样本可视化。
+
+## 功能
+- 使用 CNN（卷积神经网络）对 MNIST 数据集进行分类
+- 提供训练脚本 `src/train.py`
+- 评估脚本 `src/evaluate.py`，输出分类报告和混淆矩阵
+- GitHub Actions 自动运行单元测试
+
+## 使用说明
+1. 安装依赖：`pip install -r requirements.txt`
+2. 训练模型：`python src/train.py`
+3. 评估模型：`python src/evaluate.py`
+
+## 项目结构
+cnn-mnist-classification/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                # GitHub Actions 配置文件
+├── src/
+│   ├── data_preprocessing.py     # 数据加载与预处理
+│   ├── model.py                  # CNN 模型定义
+│   ├── train.py                  # 训练脚本
+│   └── evaluate.py               # 评估与可视化
+├── tests/
+│   └── test_model.py             # 单元测试代码
+├── docs/
+│   ├── overall_design.md         # 总体设计文档
+│   └── detailed_design.md        # 详细设计文档
+├── requirements.txt              # 依赖列表
+├── README.md                     # 项目说明
+└── .gitignore
