@@ -1,0 +1,35 @@
+name: Python CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+    
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.10'
+    
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        # 根据你的项目安装必要依赖（这里只安装了编译检查所需的包）
+        # 如果项目有 requirements.txt，请用 pip install -r requirements.txt
+        pip install numpy matplotlib tensorflow
+    
+    - name: Check syntax
+      run: |
+        python -m py_compile cnn_mnist.py
+    
+    - name: Run a simple smoke test
+      run: |
+        # 创建一个简单的测试脚本，只导入模块不训练
+        python -c "import cnn_mnist"
